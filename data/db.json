@@ -1,0 +1,710 @@
+{
+  "systemSettings": {
+    "appName": "Happenings ERP",
+    "companyName": "Happenings Events Co. (Pvt) Ltd.",
+    "address": "Suite 402, Al-Hafeez Tower, Main Clifton, Karachi, Pakistan",
+    "phone": "+92 21 35870192",
+    "supportEmail": "support@happenings.pk",
+    "currency": "PKR",
+    "taxRate": 0,
+    "developerPassword": "Abbasi@53900",
+    "adminPassword": "password123",
+    "companyLogoUrl": "",
+    "favIconUrl": "",
+    "footerText": "Thank you for choosing Happenings. Powered by Atmos Soft Sols.",
+    "watermarkText": "HAPPENINGS OFFICIAL",
+    "logoUrl": "",
+    "welcomeMessage": "Welcome Admin & Operations Team",
+    "supportPhone": "+92 300 1234567",
+    "taxPercentage": 0,
+    "quotationPrefix": "HP-QT-",
+    "bookingPrefix": "HP-2026-",
+    "invoicePrefix": "HP-INV-",
+    "sidebarModules": [
+      {
+        "id": "dashboard",
+        "name": "Dashboard",
+        "enabled": true,
+        "order": 1,
+        "icon": "Sliders"
+      },
+      {
+        "id": "crm",
+        "name": "CRM Directory",
+        "enabled": true,
+        "order": 2,
+        "icon": "Users"
+      },
+      {
+        "id": "bookings",
+        "name": "Sales & Bookings",
+        "enabled": true,
+        "order": 3,
+        "icon": "Calendar"
+      },
+      {
+        "id": "events",
+        "name": "Live Operations",
+        "enabled": true,
+        "order": 4,
+        "icon": "Clock"
+      },
+      {
+        "id": "inventory",
+        "name": "Warehouse Stock",
+        "enabled": true,
+        "order": 5,
+        "icon": "Layers"
+      },
+      {
+        "id": "dispatch",
+        "name": "Dispatch",
+        "enabled": true,
+        "order": 6,
+        "icon": "FileText"
+      },
+      {
+        "id": "vendors",
+        "name": "Sourced Suppliers",
+        "enabled": true,
+        "order": 7,
+        "icon": "Truck"
+      },
+      {
+        "id": "staff",
+        "name": "Human Resources",
+        "enabled": true,
+        "order": 8,
+        "icon": "Users"
+      },
+      {
+        "id": "finance",
+        "name": "Financial Ledger",
+        "enabled": true,
+        "order": 9,
+        "icon": "DollarSign"
+      },
+      {
+        "id": "credentials",
+        "name": "Access Credentials",
+        "enabled": true,
+        "order": 10,
+        "icon": "UserCheck"
+      },
+      {
+        "id": "developer",
+        "name": "System Developer",
+        "enabled": true,
+        "order": 11,
+        "icon": "Sliders"
+      },
+      {
+        "id": "deployment",
+        "name": "Cloud Deployment",
+        "enabled": true,
+        "order": 12,
+        "icon": "Cloud"
+      }
+    ],
+    "fieldLabels": {
+      "clientName": "Client Full Name",
+      "clientPhone": "WhatsApp / Contact Phone",
+      "venue": "Event Venue / Hall Location",
+      "eventCategory": "Event Category / Occasion",
+      "setupDate": "Setup Date & Time",
+      "pickupDate": "Pickup / Teardown Time"
+    },
+    "eventCategories": [
+      "Mehndi",
+      "Barat",
+      "Walima",
+      "Engagement",
+      "Birthday",
+      "Aqeeqah",
+      "Dua-e-Khair",
+      "Corporate",
+      "Conference",
+      "Exhibition",
+      "Others"
+    ],
+    "citiesList": [
+      "Lahore",
+      "Karachi",
+      "Islamabad",
+      "Rawalpindi",
+      "Faisalabad",
+      "Multan",
+      "Peshawar",
+      "Quetta",
+      "Sialkot",
+      "Gujranwala"
+    ],
+    "paymentMethods": [
+      "Cash",
+      "Bank Transfer",
+      "EasyPaisa",
+      "JazzCash",
+      "Online Transfer",
+      "Cheque"
+    ],
+    "dynamicForms": {
+      "bookings": [
+        {
+          "id": "f-1",
+          "name": "fatherName",
+          "label": "Father Name / Guardian",
+          "type": "text",
+          "required": false,
+          "section": "Client Info",
+          "placeholder": "e.g. Muhammad Aslam"
+        },
+        {
+          "id": "f-2",
+          "name": "cnic",
+          "label": "Client CNIC / ID Card Number",
+          "type": "text",
+          "required": false,
+          "section": "Client Info",
+          "placeholder": "35201-XXXXXXX-X",
+          "validationRule": "cnic"
+        },
+        {
+          "id": "f-3",
+          "name": "themePreference",
+          "label": "Theme & Styling Preference",
+          "type": "dropdown",
+          "required": false,
+          "section": "Event Details",
+          "options": [
+            "Royal Gold",
+            "Floral Pink",
+            "Minimalist White",
+            "Vintage Velvet",
+            "Custom Theme"
+          ]
+        },
+        {
+          "id": "f-4",
+          "name": "specialInstructions",
+          "label": "Special Client Notes / Demands",
+          "type": "textarea",
+          "required": false,
+          "section": "Event Details",
+          "placeholder": "Write specific requirements..."
+        }
+      ],
+      "suppliers": [
+        {
+          "id": "fs-1",
+          "name": "ntnNumber",
+          "label": "NTN / Tax Registration No",
+          "type": "text",
+          "required": false,
+          "section": "Business Details"
+        },
+        {
+          "id": "fs-2",
+          "name": "bankName",
+          "label": "Bank & Account Title",
+          "type": "text",
+          "required": false,
+          "section": "Payment Info"
+        },
+        {
+          "id": "fs-3",
+          "name": "bankIban",
+          "label": "IBAN Account Number",
+          "type": "text",
+          "required": false,
+          "section": "Payment Info"
+        }
+      ],
+      "crm": [
+        {
+          "id": "fc-1",
+          "name": "leadRating",
+          "label": "Client Lead Grade",
+          "type": "dropdown",
+          "required": false,
+          "options": [
+            "VIP / High Value",
+            "Standard",
+            "Government / Corporate",
+            "Follow-up Needed"
+          ]
+        },
+        {
+          "id": "fc-2",
+          "name": "preferredContactMethod",
+          "label": "Preferred Contact Channel",
+          "type": "radio",
+          "required": false,
+          "options": [
+            "WhatsApp",
+            "Phone Call",
+            "Email"
+          ]
+        }
+      ],
+      "inventory": [
+        {
+          "id": "fi-1",
+          "name": "warehouseRack",
+          "label": "Warehouse Rack / Aisle Location",
+          "type": "text",
+          "required": false,
+          "placeholder": "e.g. Rack B-12"
+        },
+        {
+          "id": "fi-2",
+          "name": "conditionNotes",
+          "label": "Item Condition / Inspection Notes",
+          "type": "textarea",
+          "required": false
+        }
+      ],
+      "finance": [
+        {
+          "id": "ff-1",
+          "name": "taxDeduction",
+          "label": "Withholding Tax Amount",
+          "type": "currency",
+          "required": false
+        },
+        {
+          "id": "ff-2",
+          "name": "paymentReceiptUrl",
+          "label": "Payment Proof / Deposit Receipt",
+          "type": "file",
+          "required": false
+        }
+      ]
+    },
+    "bookingWorkflow": {
+      "autoUpdateCRM": true,
+      "autoReserveInventory": true,
+      "autoUpdateStock": true,
+      "autoGenerateDispatch": true,
+      "autoGenerateQuotation": true,
+      "autoGenerateInvoice": true,
+      "autoUpdateFinanceLedger": true,
+      "autoUpdateClientHistory": true,
+      "autoSendNotifications": true
+    },
+    "pdfTemplate": {
+      "companyName": "Happenings Events Co. (Pvt) Ltd.",
+      "logoUrl": "",
+      "headerText": "OFFICIAL EVENT MANAGEMENT CONTRACT & SPECIFICATIONS",
+      "footerText": "Thank you for choosing Happenings. Powered by Atmos Soft Sols.",
+      "watermarkText": "HAPPENINGS OFFICIAL",
+      "showStamp": true,
+      "termsAndConditions": "1. 50% advance payment required upon booking confirmation.\n2. Balance must be cleared 48 hours prior to setup.\n3. Any damaged inventory will be billed at actual replacement cost.",
+      "notes": "For emergency on-ground dispatch support, call +92 300 1234567.",
+      "showSignatureBlock": true,
+      "showQRCode": true,
+      "showBarcode": true,
+      "primaryColor": "#211308",
+      "fontFamily": "Helvetica, Arial, sans-serif",
+      "tableStyle": "modern",
+      "margins": "normal",
+      "sectionsToHide": []
+    },
+    "inventoryConfig": {
+      "codeType": "SKU",
+      "requireCode": false,
+      "maxUploadSizeMB": 20,
+      "allowMultipleImages": true
+    },
+    "themeConfig": {
+      "activeTheme": "dark",
+      "primaryColor": "#695fec",
+      "secondaryColor": "#211308",
+      "accentColor": "#E59E30",
+      "sidebarColor": "#190C03",
+      "headerColor": "#2c4be8",
+      "footerColor": "#190C03",
+      "buttonColor": "#211308",
+      "cardColor": "#FFFFFF",
+      "fontFamily": "Inter, sans-serif",
+      "borderRadius": "0.75rem",
+      "shadows": "soft",
+      "iconStyle": "outline"
+    },
+    "dashboardWidgets": [
+      {
+        "id": "metrics",
+        "title": "Executive Metrics",
+        "enabled": true,
+        "order": 1,
+        "size": "full"
+      },
+      {
+        "id": "calendar",
+        "title": "Live Operations Calendar",
+        "enabled": true,
+        "order": 2,
+        "size": "large"
+      },
+      {
+        "id": "upcoming",
+        "title": "Upcoming Events Grid",
+        "enabled": true,
+        "order": 3,
+        "size": "medium"
+      },
+      {
+        "id": "dispatch",
+        "title": "Pending Dispatch Queue",
+        "enabled": true,
+        "order": 4,
+        "size": "medium"
+      },
+      {
+        "id": "finance",
+        "title": "Financial Overview & Ledger",
+        "enabled": true,
+        "order": 5,
+        "size": "medium"
+      },
+      {
+        "id": "tasks",
+        "title": "Daily Operational Tasks",
+        "enabled": true,
+        "order": 6,
+        "size": "small"
+      },
+      {
+        "id": "announcements",
+        "title": "Company Announcements",
+        "enabled": true,
+        "order": 7,
+        "size": "small"
+      },
+      {
+        "id": "inventory_alerts",
+        "title": "Inventory Low Stock Alerts",
+        "enabled": true,
+        "order": 8,
+        "size": "medium"
+      },
+      {
+        "id": "quick_links",
+        "title": "Quick Actions & Shortcuts",
+        "enabled": true,
+        "order": 9,
+        "size": "small"
+      }
+    ],
+    "textOverrides": {}
+  },
+  "users": [
+    {
+      "id": "u-0",
+      "name": "Lead Developer",
+      "email": "developer@happenings.pk",
+      "password": "Abbasi@53900",
+      "role": "DEVELOPER",
+      "phone": "+92 300 0000000",
+      "status": "ACTIVE",
+      "profileImage": "https://images.unsplash.com/photo-1534528741775-53994a69daeb?w=150",
+      "recoveryQuestion": "What is the secret developer code?",
+      "recoveryAnswer": "Abbasi53900",
+      "recoveryKey": "DEV-KEY-9999"
+    },
+    {
+      "id": "u-1",
+      "name": "Akmal Rasheed",
+      "email": "akmal@happenings.co",
+      "password": "Akmal123",
+      "role": "ADMIN",
+      "phone": "555-0100",
+      "status": "ACTIVE",
+      "profileImage": "https://images.unsplash.com/photo-1494790108377-be9c29b29330?w=150",
+      "recoveryQuestion": "What is your primary school?",
+      "recoveryAnswer": "Central School",
+      "recoveryKey": "HAPP-SEC-554199"
+    }
+  ],
+  "clients": [
+    {
+      "id": "c-102",
+      "name": "Fatima Khan",
+      "email": "fatima.khan@outlook.com",
+      "phone": "+92 321 9876543",
+      "company": "Khan & Sons",
+      "address": "PECHS Block 6, Karachi",
+      "totalEvents": 1,
+      "createdAt": "2026-08-10T23:26:00.000Z"
+    }
+  ],
+  "leads": [
+    {
+      "id": "ld-201",
+      "clientName": "Ayesha Siddiqui",
+      "phone": "+92 333 4567890",
+      "email": "ayesha.s@gmail.com",
+      "eventType": "Wedding Reception (Valima)",
+      "targetDate": "2026-11-15",
+      "budget": 2500000,
+      "status": "QUALIFIED",
+      "notes": "Prefers Rose Gold floral theme & stage lighting."
+    },
+    {
+      "id": "ld-202",
+      "clientName": "Zubair Qureshi",
+      "phone": "+92 301 2233445",
+      "email": "zubair@qureshigroup.pk",
+      "eventType": "Corporate Annual Gala",
+      "targetDate": "2026-12-05",
+      "budget": 4000000,
+      "status": "NEW",
+      "notes": "Requires 4K LED Screen and sound system setup."
+    }
+  ],
+  "inventoryItems": [
+    {
+      "id": "inv-301",
+      "name": "Royal Crystal Chandelier Setup",
+      "category": "Lighting",
+      "totalQuantity": 10,
+      "availableQuantity": 8,
+      "rentalRate": 45000,
+      "status": "AVAILABLE",
+      "imageUrl": "https://images.unsplash.com/photo-1543943394-4ed5a8363146?w=600"
+    },
+    {
+      "id": "inv-302",
+      "name": "Maharani Velvet Stage Sofa (Gold Trim)",
+      "category": "Furniture",
+      "totalQuantity": 6,
+      "availableQuantity": 5,
+      "rentalRate": 65000,
+      "status": "AVAILABLE",
+      "imageUrl": "https://images.unsplash.com/photo-1555041469-a586c61ea9bc?w=600"
+    },
+    {
+      "id": "inv-303",
+      "name": "P1.9 Ultra HD LED Video Wall (16x10 ft)",
+      "category": "AV Equipment",
+      "totalQuantity": 4,
+      "availableQuantity": 3,
+      "rentalRate": 180000,
+      "status": "AVAILABLE",
+      "imageUrl": "https://images.unsplash.com/photo-1516450360452-9312f5e86fc7?w=600"
+    }
+  ],
+  "bookings": [
+    {
+      "id": "b-1787075407534",
+      "bookingNumber": "HP-2026-0001",
+      "clientId": "",
+      "clientName": "Abu Bakar",
+      "whatsapp": "0320-5426212",
+      "altPhone": "0318-2190219",
+      "clientEmail": "webapp.motive@gmail.com",
+      "companyName": "",
+      "referenceSource": "Instagram / Social",
+      "clientAddress": "",
+      "city": "Karachi",
+      "area": "Lyari",
+      "customArea": "Lyari",
+      "clientMapsLink": "",
+      "eventName": "jdseygur 3h",
+      "eventCategory": "Barat",
+      "eventDate": "2026-08-25",
+      "eventDay": "Saturday",
+      "startTime": "18:00",
+      "endTime": "23:00",
+      "setupDate": "2026-08-25",
+      "setupTime": "14:00",
+      "readyTime": "17:30",
+      "pickupDate": "2026-08-26",
+      "pickupTime": "02:00",
+      "guestCount": 250,
+      "theme": "Royal Mughal Gold & Velvet Rose",
+      "dressCode": "Traditional Formal",
+      "specialInstructions": "High-profile VIP seating area facing main stage.",
+      "venue": "Marriott Marquee",
+      "venueAddress": "PECHS Block 6, Karachi",
+      "venueMapsLink": "https://maps.google.com",
+      "venueType": "Indoor",
+      "venueContactPerson": "Tariq Mahmood",
+      "venueContactPhone": "+92 300 9876543",
+      "parkingNotes": "Reserved VIP Valet parking at Gate 2",
+      "loadingAreaNotes": "Rear service gate for heavy decor trucks load-in",
+      "servicesSelected": [
+        "Decoration",
+        "Stage",
+        "Lighting",
+        "Sound",
+        "Catering",
+        "Furniture"
+      ],
+      "reservedItems": [],
+      "staffAssigned": [],
+      "budget": 1800000,
+      "advancePaid": 500000,
+      "remainingBalance": 1300000,
+      "paymentMethod": "Bank Transfer",
+      "paymentDate": "2026-08-18",
+      "paymentRef": "TRX-998823-PK",
+      "paymentNotes": "500k PKR advance transferred to Company Account",
+      "status": "QUOTATION_SENT",
+      "internalNotes": "Client requested prompt on-site decorator walkthrough.",
+      "discount": 0,
+      "dispatchStatus": "PENDING",
+      "createdAt": "2026-08-18T17:50:07.534Z"
+    }
+  ],
+  "events": [
+    {
+      "id": "ev-501",
+      "title": "Chaudhry & Malik Grand Wedding Gala",
+      "date": "2026-09-20",
+      "clientName": "Usman Chaudhry",
+      "venue": "Marriott Marquee, Karachi",
+      "status": "PRE_PRODUCTION",
+      "checklist": [
+        {
+          "task": "Stage Setup Verification",
+          "completed": true
+        },
+        {
+          "task": "AV & Sound Soundcheck",
+          "completed": false
+        }
+      ]
+    }
+  ],
+  "quotations": [
+    {
+      "id": "q-601",
+      "quotationNumber": "QUO-2026-101",
+      "clientName": "Fatima Khan",
+      "eventTitle": "Khan Family Barat Celebration",
+      "totalAmount": 1850000,
+      "validUntil": "2026-08-30",
+      "status": "SENT",
+      "createdAt": "2026-08-10T23:26:00.000Z"
+    },
+    {
+      "id": "q-1787075417169",
+      "bookingId": "b-1787075407534",
+      "quotationNumber": "HP-QT-7169",
+      "clientId": "",
+      "clientName": "Abu Bakar",
+      "eventTitle": "jdseygur 3h",
+      "totalAmount": 1800000,
+      "finalAmount": 1800000,
+      "discount": 0,
+      "validUntil": "2026-09-02",
+      "status": "SENT",
+      "items": [
+        {
+          "description": "jdseygur 3h",
+          "quantity": 1,
+          "rate": 1800000,
+          "total": 1800000
+        }
+      ],
+      "createdAt": "2026-08-18T17:50:17.169Z"
+    }
+  ],
+  "vendors": [
+    {
+      "id": "v-701",
+      "name": "Karachi Floral Arts",
+      "category": "Floral Decor",
+      "contactPerson": "Tariq Mahmood",
+      "phone": "+92 300 1112233",
+      "city": "Karachi",
+      "balance": 120000
+    }
+  ],
+  "vendorTransactions": [
+    {
+      "id": "vt-1",
+      "vendorId": "v-701",
+      "amount": 120000,
+      "date": "2026-08-05",
+      "type": "PAYMENT",
+      "description": "Advance for stage floral arrangements"
+    }
+  ],
+  "staff": [
+    {
+      "id": "st-2",
+      "name": "Bilal Ahmed",
+      "phone": "+92 333 9876543",
+      "role": "Lead Stage Manager",
+      "joiningDate": "2024-06-01",
+      "salary": 95000,
+      "performanceRating": 4.8
+    }
+  ],
+  "financialTransactions": [
+    {
+      "id": "tx-801",
+      "txnNumber": "TXN-901",
+      "date": "2026-08-01",
+      "type": "INCOME",
+      "category": "Client Advance",
+      "amount": 1500000,
+      "description": "Advance payment for Chaudhry Wedding Gala",
+      "refNumber": "Bank Deposit Ref #99281"
+    },
+    {
+      "id": "tx-802",
+      "txnNumber": "TXN-902",
+      "date": "2026-08-05",
+      "type": "EXPENSE",
+      "category": "Floral Procurement",
+      "amount": 120000,
+      "description": "Advance payment to Karachi Floral Arts",
+      "refNumber": "Cheque #401928"
+    },
+    {
+      "id": "ft-1787065880753",
+      "type": "INCOME",
+      "category": "Client Payment (Advance)",
+      "amount": 720000,
+      "date": "2026-08-18T15:11:20.753Z",
+      "referenceId": "b-1787065838053",
+      "description": "Advance Payment for abu bakar di mangni",
+      "status": "COMPLETED"
+    },
+    {
+      "id": "ft-1787066587831",
+      "type": "INCOME",
+      "category": "Client Payment (Advance)",
+      "amount": 4000,
+      "date": "2026-08-18T15:23:07.831Z",
+      "referenceId": "b-1787066245510",
+      "description": "Advance Payment for QWDW",
+      "status": "COMPLETED"
+    }
+  ],
+  "notifications": [
+    {
+      "id": "n-1",
+      "title": "New Booking Created",
+      "message": "Chaudhry & Malik Grand Wedding Gala has been locked in system.",
+      "time": "10 mins ago",
+      "read": false
+    },
+    {
+      "id": "n-1787065880753",
+      "type": "UPCOMING_EVENT",
+      "message": "Booking \"abu bakar di mangni\" is now CONFIRMED! Standard items reserved & checklist provisioned.",
+      "date": "2026-08-18T15:11:20.753Z",
+      "read": false
+    },
+    {
+      "id": "n-1787066587831",
+      "type": "UPCOMING_EVENT",
+      "message": "Booking \"QWDW\" is now CONFIRMED! Standard items reserved & checklist provisioned.",
+      "date": "2026-08-18T15:23:07.831Z",
+      "read": false
+    }
+  ]
+}

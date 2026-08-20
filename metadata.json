@@ -1,0 +1,8 @@
+{
+  "name": "Remix Happenings Co ERP",
+  "description": "A premium SaaS ERP and CRM platform managing event operations, inventory, staff, and finance through a unified, modern dashboard.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

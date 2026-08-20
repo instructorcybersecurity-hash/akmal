@@ -1,0 +1,183 @@
+@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;0,700;0,800;1,600&family=JetBrains+Mono:wght@400;500;600;700&display=swap');
+@import "tailwindcss";
+
+:root {
+  --font-sans: "Plus Jakarta Sans", "Outfit", system-ui, -apple-system, sans-serif;
+  --font-display: "Playfair Display", Georgia, serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+
+  --color-brand-primary: #DF9B28;
+  /* Happenings Warm Gold */
+  --color-brand-secondary: #211308;
+  /* Happenings Chocolate Brown */
+  --color-brand-accent: #E59E30;
+  /* Golden highlight */
+  --color-panel-dark: #1F0F05;
+  /* Deep brown for premium sidebar */
+  --color-cream-bg: #FAF8F5;
+  /* Warm cream backdrop */
+  --color-cream-card: #FFFFFF;
+  /* Pure white card containers */
+  --color-cream-border: #EFEBE4;
+  /* Luxurious warm bone border */
+}
+
+body {
+  background-color: #FAF8F5;
+  /* Luxurious warm cream off-white */
+  color: #2D1F13;
+  /* Deep chocolate charcoal text */
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+  letter-spacing: -0.01em;
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+  font-family: var(--font-sans);
+  letter-spacing: -0.02em;
+}
+
+.font-display {
+  font-family: var(--font-display) !important;
+}
+
+.font-sans {
+  font-family: var(--font-sans) !important;
+}
+
+.font-mono {
+  font-family: var(--font-mono) !important;
+}
+
+/* Custom visual utilities for Luxury styled panels */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.95);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(45, 31, 19, 0.08);
+  box-shadow: 0 4px 20px rgba(45, 31, 19, 0.03);
+}
+
+.glass-panel-light {
+  background: rgba(255, 255, 255, 0.6);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  border: 1px solid rgba(45, 31, 19, 0.04);
+}
+
+.glow-gold {
+  box-shadow: 0 10px 40px rgba(223, 155, 40, 0.08);
+}
+
+.glow-brown {
+  box-shadow: 0 10px 40px rgba(33, 19, 8, 0.04);
+}
+
+/* Custom Scrollbars in gold/cream */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #FAF8F5;
+}
+
+::-webkit-scrollbar-thumb {
+  background: #DF9B28;
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #211308;
+}
+
+/* Executive Print Styles for Full Bookings and Dispatch Gatepasses */
+@media print {
+
+  /* Hide all app chrome, sidebars, headers, action buttons, modals backdrop, navigation */
+  aside,
+  nav,
+  header,
+  .no-print,
+  button:not(.print-keep),
+  input,
+  select,
+  textarea,
+  [role="tooltip"] {
+    display: none !important;
+  }
+
+  body {
+    background: white !important;
+    color: #111 !important;
+    font-family: 'Plus Jakarta Sans', system-ui, sans-serif !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  /* Reset modal containers so they don't clip */
+  .fixed.inset-0 {
+    position: absolute !important;
+    inset: 0 !important;
+    background: white !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    overflow: visible !important;
+    z-index: 99999 !important;
+    display: block !important;
+  }
+
+  /* Target the printable document container */
+  .printable-document {
+    position: relative !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    padding: 24px !important;
+    background: white !important;
+    color: #111 !important;
+    box-shadow: none !important;
+    border: none !important;
+    max-height: none !important;
+    overflow: visible !important;
+    display: block !important;
+  }
+
+  .printable-document table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  .printable-document tr {
+    page-break-inside: avoid !important;
+  }
+
+  .printable-document th {
+    background-color: #211308 !important;
+    color: #DF9B28 !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+  }
+
+  .printable-document img {
+    max-width: 50px !important;
+    max-height: 50px !important;
+    border-radius: 6px !important;
+    display: block !important;
+    margin: 0 auto !important;
+  }
+
+  @page {
+    size: A4 portrait;
+    margin: 12mm 10mm 12mm 10mm;
+  }
+}

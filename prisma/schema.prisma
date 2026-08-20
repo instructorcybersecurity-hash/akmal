@@ -1,0 +1,241 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  SUPER_ADMIN
+  ADMIN
+  EVENT_MANAGER
+  ACCOUNTANT
+  INVENTORY_MANAGER
+  STAFF
+  CLIENT
+}
+
+enum LeadStatus {
+  NEW
+  CONTACTED
+  NEGOTIATING
+  WON
+  LOST
+}
+
+enum QuotationStatus {
+  DRAFT
+  SENT
+  ACCEPTED
+  REJECTED
+}
+
+enum BookingStatus {
+  INQUIRY
+  QUOTATION_SENT
+  CONFIRMED
+  COMPLETED
+  CANCELLED
+}
+
+enum TaskStatus {
+  PENDING
+  IN_PROGRESS
+  COMPLETED
+}
+
+enum TransactionType {
+  INCOME
+  EXPENSE
+}
+
+enum TransactionStatus {
+  PENDING
+  COMPLETED
+  FAILED
+}
+
+model User {
+  id           String   @id @default(uuid())
+  name         String
+  email        String   @unique
+  password     String
+  phone        String?
+  role         Role     @default(STAFF)
+  profileImage String?
+  status       String   @default("ACTIVE") // ACTIVE, INACTIVE, SUSPENDED
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  // Relations
+  leadsAssigned Lead[] @relation("AssignedLeads")
+  tasksAssigned Task[] @relation("AssignedTasks")
+}
+
+model Client {
+  id          String   @id @default(uuid())
+  name        String
+  companyName String?
+  phone       String
+  email       String   @unique
+  address     String?
+  notes       String?
+  totalEvents Int      @default(0)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  leads      Lead[]
+  bookings   Booking[]
+  quotations Quotation[]
+}
+
+model Lead {
+  id           String     @id @default(uuid())
+  clientId     String
+  client       Client     @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  source       String // Website, Social Media, Referral, Cold Call
+  requirement  String
+  status       LeadStatus @default(NEW)
+  followUpDate DateTime?
+  assignedToId String?
+  assignedTo   User?      @relation("AssignedLeads", fields: [assignedToId], references: [id])
+  createdAt    DateTime   @default(now())
+  updatedAt    DateTime   @updatedAt
+}
+
+model Quotation {
+  id          String          @id @default(uuid())
+  clientId    String
+  client      Client          @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  eventId     String? // If pre-associated
+  items       Json // List of line items with name, description, rate, quantity, amount
+  totalAmount Float
+  discount    Float           @default(0)
+  finalAmount Float
+  status      QuotationStatus @default(DRAFT)
+  createdAt   DateTime        @default(now())
+  updatedAt   DateTime        @updatedAt
+}
+
+model Booking {
+  id         String        @id @default(uuid())
+  clientId   String
+  client     Client        @relation(fields: [clientId], references: [id], onDelete: Cascade)
+  eventName  String
+  eventDate  DateTime
+  venue      String
+  guestCount Int
+  budget     Float
+  status     BookingStatus @default(INQUIRY)
+  createdAt  DateTime      @default(now())
+  updatedAt  DateTime      @updatedAt
+
+  // Relations
+  event Event?
+}
+
+model Event {
+  id              String   @id @default(uuid())
+  bookingId       String   @unique
+  booking         Booking  @relation(fields: [bookingId], references: [id], onDelete: Cascade)
+  title           String
+  date            DateTime
+  startTime       String
+  endTime         String
+  venue           String
+  description     String?
+  timeline        Json // Array of timeline items: time, activity, notes, staffId
+  checklist       Json // Array of checklist items: task, isCompleted, assignedTo
+  notes           String?
+  referenceImages String[] // Array of image URLs
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+
+  // Relations
+  tasks Task[]
+}
+
+model InventoryItem {
+  id                String   @id @default(uuid())
+  name              String
+  category          String // Furniture, AV Equipment, Lighting, Catering, Decor
+  stockQuantity     Int      @default(0)
+  availableQuantity Int      @default(0)
+  reservedQuantity  Int      @default(0)
+  damagedQuantity   Int      @default(0)
+  imageUrl          String?
+  purchasePrice     Float
+  rentalPrice       Float
+  supplier          String?
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Vendor {
+  id          String   @id @default(uuid())
+  name        String
+  company     String
+  phone       String
+  email       String   @unique
+  address     String?
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  // Relations
+  transactions VendorTransaction[]
+}
+
+model VendorTransaction {
+  id        String            @id @default(uuid())
+  vendorId  String
+  vendor    Vendor            @relation(fields: [vendorId], references: [id], onDelete: Cascade)
+  amount    Float
+  type      String // Rent, Purchase, Security Deposit
+  status    TransactionStatus @default(PENDING)
+  date      DateTime          @default(now())
+  createdAt DateTime          @default(now())
+}
+
+model Staff {
+  id                String   @id @default(uuid())
+  name              String
+  phone             String
+  role              String // Coordinator, DJ, Host, Server, Technician
+  joiningDate       DateTime @default(now())
+  salary            Float
+  performanceRating Float    @default(5.0)
+  createdAt         DateTime @default(now())
+  updatedAt         DateTime @updatedAt
+}
+
+model Task {
+  id          String     @id @default(uuid())
+  title       String
+  description String?
+  assignedToId String?
+  assignedTo   User?      @relation("AssignedTasks", fields: [assignedToId], references: [id], onDelete: SetNull)
+  status      TaskStatus @default(PENDING)
+  dueDate     DateTime?
+  eventId     String?
+  event       Event?     @relation(fields: [eventId], references: [id], onDelete: Cascade)
+  createdAt   DateTime   @default(now())
+  updatedAt   DateTime   @updatedAt
+}
+
+model FinancialTransaction {
+  id          String            @id @default(uuid())
+  type        TransactionType
+  category    String // Client Payment, Vendor Payment, Staff Salary, Venue Rental, Misc Expense
+  amount      Float
+  date        DateTime          @default(now())
+  referenceId String? // Associated Client ID, Booking ID, Vendor ID, or Staff ID
+  description String?
+  status      TransactionStatus @default(COMPLETED)
+  createdAt   DateTime          @default(now())
+}
